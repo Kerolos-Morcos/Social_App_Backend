@@ -1,12 +1,19 @@
 import type { ErrorRequestHandler } from "express";
 
-export class GlobalErrorHandler {
+class GlobalErrorHandler {
   globalErrorHandler: ErrorRequestHandler = (err, req, res, next) => {
-    return res.status(err.statusCode || 500).json({
+    if (res.headersSent) return next(err);
+
+    const statusCode = err.statusCode || 500;
+
+    res.status(statusCode).json({
+      success: false,
       message: err.message || "Internal server error",
       errorBody: err.data,
-      statusCode: err.statusCode,
+      statusCode,
       code: err.code,
     });
   };
 }
+
+export default new GlobalErrorHandler().globalErrorHandler;

@@ -5,7 +5,7 @@ import cors from "cors";
 import { dbConnection } from "./DB/db.connection.js";
 import { redisConnection } from "./Common/Clients/redis.client.js";
 import authController from "./Modules/Auth/auth.controller.js";
-import { GlobalErrorHandler } from "./Middlewares/global-error-handler.middleware.js";
+import globalErrorHandler from "./Middlewares/global-error-handler.middleware.js";
 
 const app: express.Application = express();
 const port = envConfig.app.PORT;
@@ -31,7 +31,7 @@ function InitializeControllers(app: express.Application) {
   });
 
   // Global Error Handler
-  app.use(new GlobalErrorHandler().globalErrorHandler);
+  app.use(globalErrorHandler);
 }
 
 function InitializeGlobalMiddlewares(app: express.Application) {
