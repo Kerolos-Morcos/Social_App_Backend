@@ -1,0 +1,77 @@
+import type {
+  Jwt,
+  JwtPayload,
+  PrivateKey,
+  PublicKey,
+  Secret,
+  SignOptions,
+  VerifyOptions,
+} from "jsonwebtoken";
+import type {
+  genderEnum,
+  providersEnum,
+  roleEnum,
+  tokenTypeEnum,
+} from "./enum.js";
+import type { Document } from "mongoose";
+import type { Request } from "express";
+
+export interface IGenerateTokenPayload {
+  payload: string | object | Buffer;
+  options?: SignOptions;
+  role: roleEnum;
+  tokenType: tokenTypeEnum;
+}
+
+export interface IVerifyTokenPayload {
+  token: string;
+  secret: Secret | PublicKey;
+  options?: VerifyOptions;
+}
+
+export interface IDecodeTokenPayload {
+  token: string;
+  tokenType: tokenTypeEnum;
+}
+
+export interface ISignaturePayload {
+  role: string;
+  tokenType: tokenTypeEnum;
+}
+
+export interface ISignature {
+  ACCESS_TOKEN_SECRET: string;
+  REFRESH_TOKEN_SECRET: string;
+  ACCESS_TOKEN_EXPIRATION_TIME: string;
+  REFRESH_TOKEN_EXPIRATION_TIME: string;
+}
+
+export interface IUser extends Document {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+  age?: number | undefined;
+  gender?: genderEnum | undefined;
+  phoneNumber?: string | undefined;
+  role: roleEnum;
+  googleSub?: string;
+  provider: providersEnum;
+  isEmailVerified: boolean;
+  profilePicture?: string;
+  coverPictures?: string[];
+  isTwoFactorEnabled: boolean;
+  fullName: string;
+}
+
+export interface IAuthRequest extends Request {
+  authUser?: IUser;
+  accessTokenData?: JwtPayload;
+  refreshTokenData?: JwtPayload;
+}
+
+export interface IValidationRequest<T = unknown> extends Request {
+  result?: T;
+}
+
+export type IVerifyTokenResponse = string | JwtPayload | Jwt;

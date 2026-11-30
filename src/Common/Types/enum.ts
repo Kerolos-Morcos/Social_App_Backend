@@ -1,0 +1,37 @@
+enum genderEnum {
+  MALE = "male",
+  FEMALE = "female",
+  OTHER = "other",
+}
+
+enum roleEnum {
+  USER = "user",
+  ADMIN = "admin",
+}
+
+enum tokenTypeEnum {
+  ACCESS_TOKEN = "access_token",
+  REFRESH_TOKEN = "refresh_token",
+}
+
+enum providersEnum {
+  SYSTEM = "system",
+  GOOGLE = "google",
+}
+
+const allowedExtensions = {
+  image: ["png", "jpeg"],
+  video: ["mp4"],
+  application: ["xlsx", "pdf"],
+};
+
+const OTPExpirationTime = 300;
+
+export {
+  genderEnum,
+  roleEnum,
+  tokenTypeEnum,
+  providersEnum,
+  allowedExtensions,
+  OTPExpirationTime,
+};
