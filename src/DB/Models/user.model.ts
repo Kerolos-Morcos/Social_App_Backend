@@ -30,7 +30,9 @@ const userSchema = new mongoose.Schema<IUser>(
     },
     password: {
       type: String,
-      required: true,
+      required: function (this: IUser) {
+        return this.provider === providersEnum.SYSTEM;
+      },
     },
     age: {
       type: Number,

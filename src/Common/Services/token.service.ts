@@ -77,7 +77,7 @@ class TokenService {
     // Find User in DB
     const user = await this.userRepo.findDocumentById({
       _id: verifiedToken._id,
-      projection: { password: -1 },
+      projection: { password: 0 },
     });
     if (!user) throw new BadRequestException("User not found");
 
@@ -144,6 +144,16 @@ class TokenService {
         throw new BadRequestException("Invalid token type");
     }
   };
+
+  // Revoke Token
+  revokeToken = async (jti: string, exp: number, tokenType: tokenTypeEnum) => {
+    const ttl = this.redisService.calculateTTL(exp);
+
+    if (ttl <= 0) return;
+
+    await this.redisService.set(`bl_${tokenType}_${jti}`, "1", { EX: ttl });
+  };
+
 }
 
 export default TokenService;

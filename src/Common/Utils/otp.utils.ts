@@ -29,6 +29,26 @@ class OTPHandler {
       otp,
     });
   }
+
+  async verifyOTP(
+    email: string,
+    otp: string,
+    purpose = "email_verification",
+  ): Promise<boolean> {
+    const key = `${purpose}_${email}`;
+
+    const hashedOTP = await this.redisService.get(key);
+
+    if (!hashedOTP) return false;
+
+    const isMatch = await securityService.verifying(hashedOTP, otp);
+
+    if (!isMatch) return false;
+
+    await this.redisService.del(key);
+
+    return true;
+  }
 }
 
 export default OTPHandler;

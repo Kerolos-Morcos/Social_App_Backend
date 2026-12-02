@@ -52,6 +52,11 @@ class RedisService {
     const currentTime = Math.floor(Date.now() / 1000); // in seconds
     return expiration - currentTime;
   };
+
+  // Delete in One Operation
+  getDel = async (key: string) => {
+    return await redisClient.getDel(key);
+  };
 }
 
 export default RedisService;

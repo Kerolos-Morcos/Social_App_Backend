@@ -38,17 +38,24 @@ class AuthValidation {
     ...this.OTPSchema.shape,
   });
 
-  resetPasswordSchema = this.confirmEmailSchema
-    .extend({
-      password: z
-        .string()
-        .regex(/^(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&#])[A-Za-z\d@$!%*?&#]{8,}$/),
+  forgotPasswordSchema = this.emailSchema;
+  verifyResetOTPSchema = this.confirmEmailSchema;
+
+  resetPasswordSchema = z
+    .strictObject({
+      resetToken: z.string().regex(/^[a-f0-9]{64}$/),
+      newPassword: this.loginSchema.shape.password,
       confirmPassword: z.string(),
     })
-    .refine((data) => data.password === data.confirmPassword, {
+    .refine((data) => data.newPassword === data.confirmPassword, {
       message: "Passwords do not match",
       path: ["confirmPassword"],
     });
+
+  // Google
+  googleLoginSchema = z.strictObject({
+    idToken: z.string().min(1),
+  });
 }
 
 export default AuthValidation;

@@ -50,7 +50,7 @@ export interface IUser extends Document {
   firstName: string;
   lastName: string;
   email: string;
-  password: string;
+  password?: string;
   age?: number | undefined;
   gender?: genderEnum | undefined;
   phoneNumber?: string | undefined;

@@ -17,4 +17,10 @@ export default class BaseRepository {
     findOneDocument(filters) {
         return this.model.findOne(filters);
     }
+    findAndUpdateDocument(filters, updates) {
+        return this.model.findOneAndUpdate(filters, updates, {
+            returnDocument: "after",
+            runValidators: true,
+        });
+    }
 }

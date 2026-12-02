@@ -1,6 +1,7 @@
 import type { Types } from "mongoose";
 import type { ProjectionType, QueryFilter } from "mongoose";
 import type { Model } from "mongoose";
+import type { UpdateQuery } from "mongoose";
 
 export default abstract class BaseRepository<T> {
   constructor(protected model: Model<T>) {
@@ -30,12 +31,15 @@ export default abstract class BaseRepository<T> {
     return this.model.findOne(filters);
   }
 
+  findAndUpdateDocument(filters: QueryFilter<T>, updates: UpdateQuery<T>) {
+    return this.model.findOneAndUpdate(filters, updates, {
+      returnDocument: "after",
+      runValidators: true,
+    });
+  }
+
   //   findByIdAndUpdateDocument(_id, updates, options) {
   //     return this.model.findByIdAndUpdate(_id, updates, options);
-  //   }
-
-  //   findAndUpdateDocument(filters, updates, options) {
-  //     return this.model.findOneAndUpdate(filters, updates, options);
   //   }
 
   //   findAndDeleteDocument(filters) {
