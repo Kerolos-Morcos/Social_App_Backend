@@ -1,9 +1,49 @@
 import { Router } from "express";
+import userService from "./user.service.js";
+import authenticationMiddleware from "../../Middlewares/authentication.middleware.js";
+import ResponseFormatter from "../../Middlewares/response-formatter.middleware.js";
+import type { IAuthRequest } from "../../Common/Types/interfaces.types.js";
+import UserValidation from "./user.validation.js";
+import validationMiddleware from "../../Middlewares/validation.middleware.js";
+import type {
+  IValidationRequest,
+  IUser,
+} from "../../Common/Types/interfaces.types.js";
 
-const userController = Router();
+class UserController {
+  public userController = Router();
+  private userValidation = new UserValidation();
 
-userController.get("/health", (req, res) => {
-    res.json({ message: "User controller is healthy" });
-});
+  constructor() {
+    // Health Check Route
+    this.userController.get("/health", (req, res) => {
+      res.json({ message: "User controller is healthy" });
+    });
 
-export default userController;
+    // Get Profile Route
+    this.userController.get(
+      "/profile",
+      authenticationMiddleware.authenticate,
+      ResponseFormatter(async (req: IAuthRequest) => {
+        return {
+          message: "Profile retrieved successfully",
+          data: userService.getProfile(req.authUser!),
+        };
+      }),
+    );
+
+    // Update Profile Route
+    this.userController.patch(
+      "/update-profile",
+      authenticationMiddleware.authenticate,
+      validationMiddleware.validation(this.userValidation.updateProfileSchema),
+      ResponseFormatter(
+        async (req: IAuthRequest & IValidationRequest<Partial<IUser>>) => {
+          return await userService.updateProfile(req.authUser!, req.result!);
+        },
+      ),
+    );
+  }
+}
+
+export default new UserController().userController;

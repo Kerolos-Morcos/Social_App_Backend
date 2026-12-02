@@ -1,6 +1,28 @@
 import { Router } from "express";
-const userController = Router();
-userController.get("/health", (req, res) => {
-    res.json({ message: "User controller is healthy" });
-});
-export default userController;
+import userService from "./user.service.js";
+import authenticationMiddleware from "../../Middlewares/authentication.middleware.js";
+import ResponseFormatter from "../../Middlewares/response-formatter.middleware.js";
+import UserValidation from "./user.validation.js";
+import validationMiddleware from "../../Middlewares/validation.middleware.js";
+class UserController {
+    userController = Router();
+    userValidation = new UserValidation();
+    constructor() {
+        // Health Check Route
+        this.userController.get("/health", (req, res) => {
+            res.json({ message: "User controller is healthy" });
+        });
+        // Get Profile Route
+        this.userController.get("/profile", authenticationMiddleware.authenticate, ResponseFormatter(async (req) => {
+            return {
+                message: "Profile retrieved successfully",
+                data: userService.getProfile(req.authUser),
+            };
+        }));
+        // Update Profile Route
+        this.userController.patch("/update-profile", authenticationMiddleware.authenticate, validationMiddleware.validation(this.userValidation.updateProfileSchema), ResponseFormatter(async (req) => {
+            return await userService.updateProfile(req.authUser, req.result);
+        }));
+    }
+}
+export default new UserController().userController;
