@@ -2,9 +2,9 @@ import jwt from "jsonwebtoken";
 import {
   BadRequestException,
   UnauthorizedException,
-} from "../Utils/Errors/exception.error.js";
-import envConfig from "../../config/env.config.js";
-import { roleEnum, tokenTypeEnum } from "../Types/enum.js";
+} from "../Utils/Errors/exception.error.ts";
+import envConfig from "../../config/env.config.ts";
+import { roleEnum, tokenTypeEnum } from "../Types/enum.ts";
 
 import type {
   IDecodeTokenPayload,
@@ -13,9 +13,9 @@ import type {
   ISignaturePayload,
   IVerifyTokenPayload,
   IVerifyTokenResponse,
-} from "../Types/interfaces.types.js";
-import UserRepository from "../../DB/Repositories/user.repository.js";
-import RedisService from "./redis.service.js";
+} from "../Types/interfaces.types.ts";
+import UserRepository from "../../DB/Repositories/user.repository.ts";
+import RedisService from "./redis.service.ts";
 import crypto from "node:crypto";
 import type { SignOptions } from "jsonwebtoken";
 

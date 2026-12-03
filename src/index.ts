@@ -1,11 +1,11 @@
 import express from "express";
-import envConfig from "./config/env.config.js";
-import userController from "./Modules/User/user.controller.js";
+import envConfig from "./config/env.config.ts";
+import userController from "./Modules/User/user.controller.ts";
 import cors from "cors";
-import { dbConnection } from "./DB/db.connection.js";
-import { redisConnection } from "./Common/Clients/redis.client.js";
-import authController from "./Modules/Auth/auth.controller.js";
-import globalErrorHandler from "./Middlewares/global-error-handler.middleware.js";
+import { dbConnection } from "./DB/db.connection.ts";
+import { redisConnection } from "./Common/Clients/redis.client.ts";
+import authController from "./Modules/Auth/auth.controller.ts";
+import globalErrorHandler from "./Middlewares/global-error-handler.middleware.ts";
 
 const app: express.Application = express();
 const port = envConfig.app.PORT;

@@ -1,4 +1,4 @@
-import { redisClient } from "../../config/redis.config.js";
+import { redisClient } from "../../config/redis.config.ts";
 
 redisClient.on("error", (error) => {
   console.error("Redis Client Error", error);

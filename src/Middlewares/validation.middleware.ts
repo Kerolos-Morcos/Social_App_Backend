@@ -1,5 +1,5 @@
-import type { IValidationRequest } from "../Common/Types/interfaces.types.js";
-import { BadRequestException } from "../Common/Utils/Errors/exception.error.js";
+import type { IValidationRequest } from "../Common/Types/interfaces.types.ts";
+import { BadRequestException } from "../Common/Utils/Errors/exception.error.ts";
 import type { ZodType } from "zod";
 import type { RequestHandler } from "express";
 

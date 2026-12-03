@@ -1,7 +1,7 @@
-import type { IUser } from "../../Common/Types/interfaces.types.js";
-import UserRepository from "../../DB/Repositories/user.repository.js";
-import SecurityService from "../../Common/Services/security.service.js";
-import { BadRequestException } from "../../Common/Utils/Errors/exception.error.js";
+import type { IUser } from "../../Common/Types/interfaces.types.ts";
+import UserRepository from "../../DB/Repositories/user.repository.ts";
+import SecurityService from "../../Common/Services/security.service.ts";
+import { BadRequestException } from "../../Common/Utils/Errors/exception.error.ts";
 import { Types } from "mongoose";
 
 class UserService {
@@ -96,7 +96,6 @@ class UserService {
       })),
     };
   };
-  
 }
 
 export default new UserService();

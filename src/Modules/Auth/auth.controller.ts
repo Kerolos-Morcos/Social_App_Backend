@@ -1,17 +1,17 @@
 import { Router } from "express";
-import authService from "./auth.service.js";
-import validationMiddleware from "../../Middlewares/validation.middleware.js";
-import AuthValidation from "./auth.validation.js";
+import authService from "./auth.service.ts";
+import validationMiddleware from "../../Middlewares/validation.middleware.ts";
+import AuthValidation from "./auth.validation.ts";
 import type {
   IAuthRequest,
   IValidationRequest,
-} from "../../Common/Types/interfaces.types.js";
-import type { loginBody, signUpBody } from "./auth.dto.js";
-import ResponseFormatter from "../../Middlewares/response-formatter.middleware.js";
-import { UnauthorizedException } from "../../Common/Utils/Errors/exception.error.js";
+} from "../../Common/Types/interfaces.types.ts";
+import type { loginBody, signUpBody } from "./auth.dto.ts";
+import ResponseFormatter from "../../Middlewares/response-formatter.middleware.ts";
+import { UnauthorizedException } from "../../Common/Utils/Errors/exception.error.ts";
 import type { Request } from "express";
-import authenticationMiddleware from "../../Middlewares/authentication.middleware.js";
-import decodeRefreshTokenMiddleware from "../../Middlewares/decodeRefreshToken.middleware.js";
+import authenticationMiddleware from "../../Middlewares/authentication.middleware.ts";
+import decodeRefreshTokenMiddleware from "../../Middlewares/decodeRefreshToken.middleware.ts";
 
 class AuthController {
   public authController = Router();

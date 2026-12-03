@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { dbConfig } from "../config/db.config.js";
+import { dbConfig } from "../config/db.config.ts";
 
 export const dbConnection = async () => {
   try {

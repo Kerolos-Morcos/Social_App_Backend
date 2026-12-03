@@ -11,7 +11,7 @@ import type {
   providersEnum,
   roleEnum,
   tokenTypeEnum,
-} from "./enum.js";
+} from "./enum.ts";
 import type { Document, Types } from "mongoose";
 import type { Request } from "express";
 

@@ -1,4 +1,4 @@
-import type { genderEnum } from "../../Common/Types/enum.js";
+import type { genderEnum } from "../../Common/Types/enum.ts";
 
 export type signUpBody = {
   firstName: string;

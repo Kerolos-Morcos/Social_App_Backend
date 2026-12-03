@@ -1,8 +1,8 @@
-import TokenService from "../Common/Services/token.service.js";
-import { tokenTypeEnum } from "../Common/Types/enum.js";
-import { UnauthorizedException } from "../Common/Utils/Errors/exception.error.js";
+import TokenService from "../Common/Services/token.service.ts";
+import { tokenTypeEnum } from "../Common/Types/enum.ts";
+import { UnauthorizedException } from "../Common/Utils/Errors/exception.error.ts";
 import type { RequestHandler } from "express";
-import type { IAuthRequest } from "../Common/Types/interfaces.types.js";
+import type { IAuthRequest } from "../Common/Types/interfaces.types.ts";
 
 class AuthenticationMiddleware {
   private tokenService = new TokenService();

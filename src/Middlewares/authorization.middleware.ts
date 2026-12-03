@@ -1,7 +1,7 @@
-import { UnauthorizedException } from "../Common/Utils/Errors/exception.error.js";
+import { UnauthorizedException } from "../Common/Utils/Errors/exception.error.ts";
 import type { RequestHandler } from "express";
-import type { IAuthRequest } from "../Common/Types/interfaces.types.js";
-import type { roleEnum } from "../Common/Types/enum.js";
+import type { IAuthRequest } from "../Common/Types/interfaces.types.ts";
+import type { roleEnum } from "../Common/Types/enum.ts";
 
 class Authorize {
   authorize = (allowedRoles: roleEnum[]): RequestHandler => {

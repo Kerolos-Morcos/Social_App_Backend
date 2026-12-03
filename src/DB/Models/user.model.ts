@@ -4,8 +4,8 @@ import {
   genderEnum,
   providersEnum,
   roleEnum,
-} from "../../Common/Types/enum.js";
-import type { IUser } from "../../Common/Types/interfaces.types.js";
+} from "../../Common/Types/enum.ts";
+import type { IUser } from "../../Common/Types/interfaces.types.ts";
 
 const userSchema = new mongoose.Schema<IUser>(
   {

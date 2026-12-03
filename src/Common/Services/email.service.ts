@@ -1,8 +1,8 @@
-import envConfig from "../../config/env.config.js";
-import { BadRequestException } from "../Utils/Errors/exception.error.js";
-import { emailTransporter } from "../Clients/email.client.js";
+import envConfig from "../../config/env.config.ts";
+import { BadRequestException } from "../Utils/Errors/exception.error.ts";
+import { emailTransporter } from "../Clients/email.client.ts";
 import { EventEmitter } from "events";
-import { emailVerificationTemplate } from "../Templates/emailVerification.template.js";
+import { emailVerificationTemplate } from "../Templates/emailVerification.template.ts";
 import type { SendMailOptions } from "nodemailer";
 
 const { email } = envConfig;

@@ -2,19 +2,19 @@ import {
   BadRequestException,
   ConflictException,
   UnauthorizedException,
-} from "../../Common/Utils/Errors/exception.error.js";
-import UserRepository from "../../DB/Repositories/user.repository.js";
-import type { signUpBody, loginBody } from "./auth.dto.js";
-import OTPHandler from "../../Common/Utils/otp.utils.js";
-import TokenService from "../../Common/Services/token.service.js";
-import type { IUser } from "../../Common/Types/interfaces.types.js";
-import { providersEnum, tokenTypeEnum } from "../../Common/Types/enum.js";
-import RedisService from "../../Common/Services/redis.service.js";
-import SecurityService from "../../Common/Services/security.service.js";
+} from "../../Common/Utils/Errors/exception.error.ts";
+import UserRepository from "../../DB/Repositories/user.repository.ts";
+import type { signUpBody, loginBody } from "./auth.dto.ts";
+import OTPHandler from "../../Common/Utils/otp.utils.ts";
+import TokenService from "../../Common/Services/token.service.ts";
+import type { IUser } from "../../Common/Types/interfaces.types.ts";
+import { providersEnum, tokenTypeEnum } from "../../Common/Types/enum.ts";
+import RedisService from "../../Common/Services/redis.service.ts";
+import SecurityService from "../../Common/Services/security.service.ts";
 import type { JwtPayload } from "jsonwebtoken";
 import crypto from "node:crypto";
 import { OAuth2Client } from "google-auth-library";
-import envConfig from "../../config/env.config.js";
+import envConfig from "../../config/env.config.ts";
 
 class AuthService {
   private userRepo = new UserRepository();

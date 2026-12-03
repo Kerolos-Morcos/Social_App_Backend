@@ -1,7 +1,7 @@
 import crypto from "crypto";
 import bcrypt from "bcrypt";
-import envConfig from "../../config/env.config.js";
-import { BadRequestException } from "../Utils/Errors/exception.error.js";
+import envConfig from "../../config/env.config.ts";
+import { BadRequestException } from "../Utils/Errors/exception.error.ts";
 
 class SecurityService {
   enc_key = envConfig.encryption.ENCRYPTION_KEY;

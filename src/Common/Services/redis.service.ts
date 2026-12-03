@@ -1,5 +1,5 @@
 import type { RedisArgument, SetOptions } from "redis";
-import { redisClient } from "../../config/redis.config.js";
+import { redisClient } from "../../config/redis.config.ts";
 
 class RedisService {
   // Set

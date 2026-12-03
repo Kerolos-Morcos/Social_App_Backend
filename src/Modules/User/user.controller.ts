@@ -1,14 +1,14 @@
 import { Router } from "express";
-import userService from "./user.service.js";
-import authenticationMiddleware from "../../Middlewares/authentication.middleware.js";
-import ResponseFormatter from "../../Middlewares/response-formatter.middleware.js";
-import type { IAuthRequest } from "../../Common/Types/interfaces.types.js";
-import UserValidation from "./user.validation.js";
-import validationMiddleware from "../../Middlewares/validation.middleware.js";
+import userService from "./user.service.ts";
+import authenticationMiddleware from "../../Middlewares/authentication.middleware.ts";
+import ResponseFormatter from "../../Middlewares/response-formatter.middleware.ts";
+import type { IAuthRequest } from "../../Common/Types/interfaces.types.ts";
+import UserValidation from "./user.validation.ts";
+import validationMiddleware from "../../Middlewares/validation.middleware.ts";
 import type {
   IValidationRequest,
   IUser,
-} from "../../Common/Types/interfaces.types.js";
+} from "../../Common/Types/interfaces.types.ts";
 
 class UserController {
   public userController = Router();

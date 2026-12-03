@@ -1,8 +1,8 @@
 import crypto from "node:crypto";
-import { OTPExpirationTime } from "../Types/enum.js";
-import securityService from "../Services/security.service.js";
-import { eventEmitter } from "../Services/email.service.js";
-import RedisService from "../Services/redis.service.js";
+import { OTPExpirationTime } from "../Types/enum.ts";
+import securityService from "../Services/security.service.ts";
+import { eventEmitter } from "../Services/email.service.ts";
+import RedisService from "../Services/redis.service.ts";
 
 class OTPHandler {
   private generateOTP = () => crypto.randomInt(100000, 1000000).toString();

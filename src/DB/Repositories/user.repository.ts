@@ -1,6 +1,6 @@
-import type { IUser } from "../../Common/Types/interfaces.types.js";
-import User from "../Models/user.model.js";
-import BaseRepository from "./base.repository.js";
+import type { IUser } from "../../Common/Types/interfaces.types.ts";
+import User from "../Models/user.model.ts";
+import BaseRepository from "./base.repository.ts";
 
 export default class UserRepository extends BaseRepository<IUser> {
   constructor() {

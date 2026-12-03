@@ -20,6 +20,9 @@
   },
   "homepage": "https://github.com/Kerolos-Morcos/Social_App_Backend#readme",
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1184.0",
+    "@aws-sdk/s3-request-presigner": "^3.1184.0",
+    "@types/multer": "^2.3.0",
     "bcrypt": "^6.0.0",
     "cors": "^2.8.6",
     "cross-env": "^10.1.0",
@@ -28,6 +31,7 @@
     "google-auth-library": "^11.3.4",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.13.1",
+    "multer": "^2.5.0",
     "nodemailer": "^10.6.1",
     "redis": "^6.4.0",
     "typescript": "^7.0.2",
