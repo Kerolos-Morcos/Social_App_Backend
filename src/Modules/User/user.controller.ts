@@ -84,6 +84,48 @@ class UserController {
         },
       ),
     );
+
+    // Suggestions Controller
+    // Suggested Users
+    this.userController.get(
+      "/suggestions",
+      authenticationMiddleware.authenticate,
+      ResponseFormatter(async (req: IAuthRequest) => {
+        return await userService.suggestUsers(req.authUser!);
+      }),
+    );
+
+    // Update Privacy Settings
+    this.userController.patch(
+      "/privacy",
+      authenticationMiddleware.authenticate,
+      validationMiddleware.validation(this.userValidation.privacySchema),
+      ResponseFormatter(
+        async (
+          req: IAuthRequest & IValidationRequest<{ isPrivate: boolean }>,
+        ) => {
+          return await userService.updatePrivacy(
+            req.authUser!,
+            req.result!.isPrivate,
+          );
+        },
+      ),
+    );
+
+    // Get Another User Profile
+    this.userController.get(
+      "/profile/:userId",
+      authenticationMiddleware.authenticate,
+      validationMiddleware.validation(this.userValidation.userIdSchema),
+      ResponseFormatter(
+        async (req: IAuthRequest & IValidationRequest<{ userId: string }>) => {
+          return await userService.getUserProfile(
+            req.authUser!,
+            req.result!.userId,
+          );
+        },
+      ),
+    );
   }
 }
 

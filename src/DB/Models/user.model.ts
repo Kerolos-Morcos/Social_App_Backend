@@ -70,6 +70,10 @@ const userSchema = new mongoose.Schema<IUser>(
       default: null,
     },
     coverPictures: [String],
+    isPrivate: {
+      type: Boolean,
+      default: false,
+    },
     isTwoFactorEnabled: {
       type: Boolean,
       default: false,

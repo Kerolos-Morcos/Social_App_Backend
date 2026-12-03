@@ -29,6 +29,9 @@ class UserValidation {
   searchUsersSchema = z.strictObject({
     search: z.string().trim().min(1).max(100),
   });
+  privacySchema = z.strictObject({
+    isPrivate: z.boolean(),
+  });
 }
 
 export default UserValidation;

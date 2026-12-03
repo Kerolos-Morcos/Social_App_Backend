@@ -96,6 +96,66 @@ class UserService {
       })),
     };
   };
+
+  //   Suggestions
+  suggestUsers = async (user: IUser) => {
+    const users = await this.userRepo.findAllDocuments({
+      _id: { $nin: [user._id, ...user.following] },
+    });
+
+    return {
+      message: "Suggested users retrieved successfully",
+      data: users.slice(0, 10).map((user) => ({
+        _id: user._id,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        profilePicture: user.profilePicture,
+      })),
+    };
+  };
+
+  // Privacy
+  updatePrivacy = async (user: IUser, isPrivate: boolean) => {
+    await this.userRepo.findAndUpdateDocument({ _id: user._id }, { isPrivate });
+
+    return {
+      message: "Privacy settings updated successfully",
+    };
+  };
+
+  // Getting User Profile
+  getUserProfile = async (user: IUser, userId: string) => {
+    const targetUser = await this.userRepo.findDocumentById({
+      _id: new Types.ObjectId(userId),
+    });
+
+    if (!targetUser) throw new BadRequestException("User not found");
+    if (targetUser.isPrivate)
+      throw new BadRequestException("This account is private");
+
+    const isFollower = targetUser.followers.some(
+      (id) => String(id) === String(user._id),
+    );
+
+    const isOwner = String(targetUser._id) === String(user._id);
+
+    if (targetUser.isPrivate && !isFollower && !isOwner)
+      throw new BadRequestException("This account is private");
+
+    return {
+      message: "Profile retrieved successfully",
+      data: {
+        _id: targetUser._id,
+        firstName: targetUser.firstName,
+        lastName: targetUser.lastName,
+        profilePicture: targetUser.profilePicture,
+        coverPictures: targetUser.coverPictures,
+        followers: targetUser.followers,
+        following: targetUser.following,
+        isPrivate: targetUser.isPrivate,
+      },
+    };
+  };
 }
 
 export default new UserService();

@@ -35,6 +35,19 @@ class UserController {
         this.userController.get("/search", authenticationMiddleware.authenticate, validationMiddleware.validation(this.userValidation.searchUsersSchema), ResponseFormatter(async (req) => {
             return await userService.searchUsers(req.authUser, req.result.search);
         }));
+        // Suggestions Controller
+        // Suggested Users
+        this.userController.get("/suggestions", authenticationMiddleware.authenticate, ResponseFormatter(async (req) => {
+            return await userService.suggestUsers(req.authUser);
+        }));
+        // Update Privacy Settings
+        this.userController.patch("/privacy", authenticationMiddleware.authenticate, validationMiddleware.validation(this.userValidation.privacySchema), ResponseFormatter(async (req) => {
+            return await userService.updatePrivacy(req.authUser, req.result.isPrivate);
+        }));
+        // Get Another User Profile
+        this.userController.get("/profile/:userId", authenticationMiddleware.authenticate, validationMiddleware.validation(this.userValidation.userIdSchema), ResponseFormatter(async (req) => {
+            return await userService.getUserProfile(req.authUser, req.result.userId);
+        }));
     }
 }
 export default new UserController().userController;

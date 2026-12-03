@@ -63,6 +63,7 @@ export interface IUser extends Document {
   fullName: string;
   followers: Types.ObjectId[];
   following: Types.ObjectId[];
+  isPrivate: boolean;
 }
 
 export interface IAuthRequest extends Request {
