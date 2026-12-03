@@ -22,7 +22,7 @@ export default abstract class BaseRepository<T> {
     projection = null,
   }: {
     _id: Types.ObjectId;
-    projection: ProjectionType<T> | null;
+    projection?: ProjectionType<T> | null;
   }) {
     return this.model.findById(_id, projection);
   }

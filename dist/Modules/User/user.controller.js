@@ -23,6 +23,14 @@ class UserController {
         this.userController.patch("/update-profile", authenticationMiddleware.authenticate, validationMiddleware.validation(this.userValidation.updateProfileSchema), ResponseFormatter(async (req) => {
             return await userService.updateProfile(req.authUser, req.result);
         }));
+        // Follow User
+        this.userController.post("/follow/:userId", authenticationMiddleware.authenticate, validationMiddleware.validation(this.userValidation.userIdSchema), ResponseFormatter(async (req) => {
+            return await userService.followUser(req.authUser, req.params.userId);
+        }));
+        // Unfollow User
+        this.userController.delete("/unfollow/:userId", authenticationMiddleware.authenticate, validationMiddleware.validation(this.userValidation.userIdSchema), ResponseFormatter(async (req) => {
+            return await userService.unfollowUser(req.authUser, req.params.userId);
+        }));
     }
 }
 export default new UserController().userController;

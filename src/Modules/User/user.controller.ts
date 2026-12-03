@@ -43,6 +43,32 @@ class UserController {
         },
       ),
     );
+
+    // Follow User
+    this.userController.post(
+      "/follow/:userId",
+      authenticationMiddleware.authenticate,
+      validationMiddleware.validation(this.userValidation.userIdSchema),
+      ResponseFormatter(async (req: IAuthRequest) => {
+        return await userService.followUser(
+          req.authUser!,
+          req.params.userId as string,
+        );
+      }),
+    );
+
+    // Unfollow User
+    this.userController.delete(
+      "/unfollow/:userId",
+      authenticationMiddleware.authenticate,
+      validationMiddleware.validation(this.userValidation.userIdSchema),
+      ResponseFormatter(async (req: IAuthRequest) => {
+        return await userService.unfollowUser(
+          req.authUser!,
+          req.params.userId as string,
+        );
+      }),
+    );
   }
 }
 

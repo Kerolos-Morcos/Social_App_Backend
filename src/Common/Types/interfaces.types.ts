@@ -1,7 +1,6 @@
 import type {
   Jwt,
   JwtPayload,
-  PrivateKey,
   PublicKey,
   Secret,
   SignOptions,
@@ -13,7 +12,7 @@ import type {
   roleEnum,
   tokenTypeEnum,
 } from "./enum.js";
-import type { Document } from "mongoose";
+import type { Document, Types } from "mongoose";
 import type { Request } from "express";
 
 export interface IGenerateTokenPayload {
@@ -62,6 +61,8 @@ export interface IUser extends Document {
   coverPictures?: string[];
   isTwoFactorEnabled: boolean;
   fullName: string;
+  followers: Types.ObjectId[];
+  following: Types.ObjectId[];
 }
 
 export interface IAuthRequest extends Request {

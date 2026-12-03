@@ -20,5 +20,10 @@ class UserValidation {
         .refine((data) => Object.keys(data).length > 0, {
         message: "Provide at least one field to update",
     });
+    userIdSchema = z.strictObject({
+        userId: z.string().regex(/^[a-fA-F0-9]{24}$/, {
+            message: "Invalid user ID",
+        }),
+    });
 }
 export default UserValidation;
