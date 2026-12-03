@@ -26,6 +26,9 @@ class UserValidation {
       message: "Invalid user ID",
     }),
   });
+  searchUsersSchema = z.strictObject({
+    search: z.string().trim().min(1).max(100),
+  });
 }
 
 export default UserValidation;

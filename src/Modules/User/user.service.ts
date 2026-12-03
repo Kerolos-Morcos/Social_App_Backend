@@ -73,6 +73,30 @@ class UserService {
 
     return { message: "User unfollowed successfully" };
   };
+
+  // Search User
+  searchUsers = async (user: IUser, search: string) => {
+    const keyword = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+    const users = await this.userRepo.findAllDocuments({
+      _id: { $ne: user._id },
+      $or: [
+        { firstName: { $regex: keyword, $options: "i" } },
+        { lastName: { $regex: keyword, $options: "i" } },
+      ],
+    });
+
+    return {
+      message: "Users retrieved successfully",
+      data: users.map((user) => ({
+        _id: user._id,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        profilePicture: user.profilePicture,
+      })),
+    };
+  };
+  
 }
 
 export default new UserService();

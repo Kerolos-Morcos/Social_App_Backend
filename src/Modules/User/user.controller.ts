@@ -69,6 +69,21 @@ class UserController {
         );
       }),
     );
+
+    // Search Users
+    this.userController.get(
+      "/search",
+      authenticationMiddleware.authenticate,
+      validationMiddleware.validation(this.userValidation.searchUsersSchema),
+      ResponseFormatter(
+        async (req: IAuthRequest & IValidationRequest<{ search: string }>) => {
+          return await userService.searchUsers(
+            req.authUser!,
+            req.result!.search,
+          );
+        },
+      ),
+    );
   }
 }
 

@@ -43,5 +43,25 @@ class UserService {
         await this.userRepo.findAndUpdateDocument({ _id: targetUser._id }, { $pull: { followers: user._id } });
         return { message: "User unfollowed successfully" };
     };
+    // Search User
+    searchUsers = async (user, search) => {
+        const keyword = search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const users = await this.userRepo.findAllDocuments({
+            _id: { $ne: user._id },
+            $or: [
+                { firstName: { $regex: keyword, $options: "i" } },
+                { lastName: { $regex: keyword, $options: "i" } },
+            ],
+        });
+        return {
+            message: "Users retrieved successfully",
+            data: users.map((user) => ({
+                _id: user._id,
+                firstName: user.firstName,
+                lastName: user.lastName,
+                profilePicture: user.profilePicture,
+            })),
+        };
+    };
 }
 export default new UserService();

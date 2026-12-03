@@ -31,6 +31,10 @@ class UserController {
         this.userController.delete("/unfollow/:userId", authenticationMiddleware.authenticate, validationMiddleware.validation(this.userValidation.userIdSchema), ResponseFormatter(async (req) => {
             return await userService.unfollowUser(req.authUser, req.params.userId);
         }));
+        // Search Users
+        this.userController.get("/search", authenticationMiddleware.authenticate, validationMiddleware.validation(this.userValidation.searchUsersSchema), ResponseFormatter(async (req) => {
+            return await userService.searchUsers(req.authUser, req.result.search);
+        }));
     }
 }
 export default new UserController().userController;
