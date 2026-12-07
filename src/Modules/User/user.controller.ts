@@ -2,7 +2,6 @@ import { Router, type Response } from "express";
 import userService from "./user.service.ts";
 import authenticationMiddleware from "../../Middlewares/authentication.middleware.ts";
 import ResponseFormatter from "../../Middlewares/response-formatter.middleware.ts";
-import type { IAuthRequest } from "../../Common/Types/interfaces.types.ts";
 import UserValidation from "./user.validation.ts";
 import validationMiddleware from "../../Middlewares/validation.middleware.ts";
 import type {
@@ -12,6 +11,7 @@ import type {
 import { multerUpload } from "../../Middlewares/multer.middleware.ts";
 import { BadRequestException } from "../../Common/Utils/Errors/exception.error.ts";
 import type { Request } from "express";
+import type { IAuthRequest } from "../../Common/Types/interfaces.types.ts";
 
 class UserController {
   public userController = Router();
@@ -200,6 +200,34 @@ class UserController {
         return {
           message: "Profile picture uploaded successfully",
           data: result,
+        };
+      }),
+    );
+
+    // Save Token for Push Notifications
+    this.userController.patch(
+      "/save-token",
+      authenticationMiddleware.authenticate,
+      ResponseFormatter(async (req: IAuthRequest) => {
+        const { fcmToken } = req.body;
+        const { _id } = req.authUser!;
+        await userService.saveFcmToken(fcmToken, _id);
+        return {
+          message: "FCM token saved successfully",
+        };
+      }),
+    );
+
+    // Send Notification
+    this.userController.post(
+      "/send-notification",
+      authenticationMiddleware.authenticate,
+      ResponseFormatter(async (req: IAuthRequest) => {
+        const { fcmToken } = req.authUser!;
+        const { title, body } = req.body;
+        await userService.sendNotification(fcmToken as string, title, body);
+        return {
+          message: "Notification sent successfully",
         };
       }),
     );

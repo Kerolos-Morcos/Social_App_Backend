@@ -64,6 +64,7 @@ export interface IUser extends Document {
   followers: Types.ObjectId[];
   following: Types.ObjectId[];
   isPrivate: boolean;
+  fcmToken?: string | null;
 }
 
 export interface IAuthRequest extends Request {
@@ -74,6 +75,14 @@ export interface IAuthRequest extends Request {
 
 export interface IValidationRequest<T = unknown> extends Request {
   result?: T;
+}
+
+export interface IMessagePayload {
+  token: string;
+  data: {
+    body: string;
+    title: string;
+  };
 }
 
 export type IVerifyTokenResponse = string | JwtPayload | Jwt;

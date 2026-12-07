@@ -4,10 +4,12 @@ import SecurityService from "../../Common/Services/security.service.ts";
 import { BadRequestException } from "../../Common/Utils/Errors/exception.error.ts";
 import { Types } from "mongoose";
 import FileService from "../../Common/Services/file.service.ts";
+import NotificationService from "../../Common/Services/notification.service.ts";
 
 class UserService {
   private userRepo = new UserRepository();
   private fileService = new FileService();
+  private notificationService = new NotificationService();
 
   // Get Profile
   getProfile = (user: IUser) => {
@@ -194,6 +196,26 @@ class UserService {
       { new: true },
     );
     return { url, key };
+  }
+
+  // Save FCM Token
+  async saveFcmToken(fcmToken: string, _id: Types.ObjectId) {
+    if (!fcmToken) throw new BadRequestException("No token provided");
+    const user = await this.userRepo.findByIdAndUpdateDocument(
+      _id,
+      { fcmToken },
+      { new: true },
+    );
+    if (!user) throw new BadRequestException("User not found");
+    return { message: "FCM token saved successfully" };
+  }
+
+  // Send Notification
+  async sendNotification(fcmToken: string, title: string, body: string) {
+    return this.notificationService.sendToDevice({
+      token: fcmToken,
+      data: { title, body },
+    });
   }
 }
 

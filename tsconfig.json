@@ -25,6 +25,9 @@
     "rewriteRelativeImportExtensions": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
     // "noEmitOnError": true
     // "noEmit": true,
     // "allowImportingTsExtensions": true,

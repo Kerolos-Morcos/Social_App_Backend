@@ -96,6 +96,24 @@ class UserController {
                 data: result,
             };
         }));
+        // Save Token for Push Notifications
+        this.userController.patch("/save-token", authenticationMiddleware.authenticate, ResponseFormatter(async (req) => {
+            const { fcmToken } = req.body;
+            const { _id } = req.authUser;
+            await userService.saveFcmToken(fcmToken, _id);
+            return {
+                message: "FCM token saved successfully",
+            };
+        }));
+        // Send Notification
+        this.userController.post("/send-notification", authenticationMiddleware.authenticate, ResponseFormatter(async (req) => {
+            const { fcmToken } = req.authUser;
+            const { title, body } = req.body;
+            await userService.sendNotification(fcmToken, title, body);
+            return {
+                message: "Notification sent successfully",
+            };
+        }));
     }
 }
 export default new UserController().userController;
