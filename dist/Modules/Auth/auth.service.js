@@ -38,21 +38,15 @@ class AuthService {
         const isEmailExists = await this.userRepo.findUserByEmail(email);
         if (isEmailExists)
             throw new ConflictException("Email already exists", { duplicatedEmail: email }, "DUPLICATED_EMAIL");
-        // Encrypt phoneNumber Before Saving To DB
-        let encryptedPhoneNumber;
-        if (phoneNumber)
-            encryptedPhoneNumber = SecurityService.encrypt(phoneNumber);
-        // Hashing password before saving to the database
-        const hashedPassword = await SecurityService.hashing(password);
         await this.OTP.handlingOTP(email, firstName);
         const user = await this.userRepo.createDocument({
             firstName,
             lastName,
             email,
-            password: hashedPassword,
+            password,
             gender,
             age,
-            phoneNumber: encryptedPhoneNumber || undefined,
+            phoneNumber,
         });
         return user;
     }
@@ -102,7 +96,6 @@ class AuthService {
             token: userRefreshToken,
             tokenType: tokenTypeEnum.REFRESH_TOKEN,
         });
-        // const { accessToken } = buildTokens(user);
         const tokenPayload = { _id: user._id, email: user.email, role: user.role };
         const role = user.role;
         const accessToken = this.tokenService.generateToken({

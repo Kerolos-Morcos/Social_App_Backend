@@ -23,6 +23,18 @@ class UserController {
       res.json({ message: "User controller is healthy" });
     });
 
+    // Get All Users Route
+    this.userController.get(
+      "/list",
+      authenticationMiddleware.authenticate,
+      ResponseFormatter(async (req: IAuthRequest) => {
+        return {
+          message: "All users retrieved successfully",
+          data: await userService.getAllUsers(),
+        };
+      }),
+    );
+
     // Get Profile Route
     this.userController.get(
       "/profile",

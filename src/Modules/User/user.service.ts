@@ -14,6 +14,12 @@ class UserService {
     return user;
   };
 
+  // Get All Users
+  getAllUsers = async () => {
+    const users = await this.userRepo.findAllDocuments({});
+    return users;
+  };
+
   // Update Profile
   updateProfile = async (user: IUser, body: Partial<IUser>) => {
     if (body.phoneNumber)

@@ -6,6 +6,7 @@ import {
   roleEnum,
 } from "../../Common/Types/enum.ts";
 import type { IUser } from "../../Common/Types/interfaces.types.ts";
+import SecurityService from "../../Common/Services/security.service.ts";
 
 const userSchema = new mongoose.Schema<IUser>(
   {
@@ -91,6 +92,32 @@ const userSchema = new mongoose.Schema<IUser>(
 // Virtuals - Second Method
 userSchema.virtual("fullName").get(function () {
   return this.firstName + " " + this.lastName;
+});
+
+// Hooks
+// Pre-save Hook (Hashing Password and Encrypting Phone Number)
+userSchema.pre("save", async function () {
+  const isPasswordModified = this.isModified("password");
+  const isPhoneNumberModified = this.isModified("phoneNumber");
+  if (isPasswordModified && this.password)
+    this.password = await SecurityService.hashing(this.password);
+  if (isPhoneNumberModified && this.phoneNumber)
+    this.phoneNumber = SecurityService.encrypt(this.phoneNumber);
+});
+
+// Post-Get Hook (Decrypting Phone Number) - Query Middleware
+userSchema.post(["findOne", "find"], async function (result) {
+  if (result) {
+    if (Array.isArray(result)) {
+      result.forEach((user) => {
+        if (user.phoneNumber)
+          user.phoneNumber = SecurityService.decrypt(user.phoneNumber);
+      });
+    } else {
+      if (result && result.phoneNumber)
+        result.phoneNumber = SecurityService.decrypt(result.phoneNumber);
+    }
+  }
 });
 
 // Create a model from the schema
