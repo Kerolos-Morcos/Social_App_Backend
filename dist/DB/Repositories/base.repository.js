@@ -23,4 +23,7 @@ export default class BaseRepository {
             runValidators: true,
         });
     }
+    findByIdAndUpdateDocument(_id, updates, options) {
+        return this.model.findByIdAndUpdate(_id, updates, options);
+    }
 }

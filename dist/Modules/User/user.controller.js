@@ -4,6 +4,8 @@ import authenticationMiddleware from "../../Middlewares/authentication.middlewar
 import ResponseFormatter from "../../Middlewares/response-formatter.middleware.js";
 import UserValidation from "./user.validation.js";
 import validationMiddleware from "../../Middlewares/validation.middleware.js";
+import { multerUpload } from "../../Middlewares/multer.middleware.js";
+import { BadRequestException } from "../../Common/Utils/Errors/exception.error.js";
 class UserController {
     userController = Router();
     userValidation = new UserValidation();
@@ -36,7 +38,6 @@ class UserController {
             return await userService.searchUsers(req.authUser, req.result.search);
         }));
         // Suggestions Controller
-        // Suggested Users
         this.userController.get("/suggestions", authenticationMiddleware.authenticate, ResponseFormatter(async (req) => {
             return await userService.suggestUsers(req.authUser);
         }));
@@ -47,6 +48,46 @@ class UserController {
         // Get Another User Profile
         this.userController.get("/profile/:userId", authenticationMiddleware.authenticate, validationMiddleware.validation(this.userValidation.userIdSchema), ResponseFormatter(async (req) => {
             return await userService.getUserProfile(req.authUser, req.result.userId);
+        }));
+        // Upload to S3 Bucket
+        this.userController.post("/upload", authenticationMiddleware.authenticate, multerUpload().single("file"), ResponseFormatter(async (req, res) => {
+            if (!req.file)
+                new BadRequestException("No file provided");
+            const result = await userService.uploadFileService(req.file);
+            res.json({
+                message: "File uploaded successfully",
+                data: result,
+            });
+        }));
+        // Delete from S3 Bucket
+        this.userController.delete("/deleteFile", authenticationMiddleware.authenticate, ResponseFormatter(async (req) => {
+            const { key } = req.body;
+            if (!key)
+                throw new BadRequestException("No key provided");
+            await userService.deleteFileService(key);
+            return {
+                message: "File deleted successfully",
+            };
+        }));
+        // Delete Many Files from S3 Bucket
+        this.userController.delete("/deleteManyFiles", authenticationMiddleware.authenticate, ResponseFormatter(async (req) => {
+            const { keys } = req.body;
+            if (!keys || keys.length === 0)
+                throw new BadRequestException("No keys provided");
+            await userService.deleteManyFilesService(keys);
+            return {
+                message: "Files deleted successfully",
+            };
+        }));
+        // Upload Profile Picture
+        this.userController.patch("/upload-profile", authenticationMiddleware.authenticate, multerUpload().single("file"), ResponseFormatter(async (req) => {
+            if (!req.file)
+                throw new BadRequestException("No file provided");
+            const result = await userService.uploadFileService(req.file);
+            return {
+                message: "Profile picture uploaded successfully",
+                data: result,
+            };
         }));
     }
 }

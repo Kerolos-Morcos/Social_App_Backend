@@ -3,9 +3,11 @@ import UserRepository from "../../DB/Repositories/user.repository.ts";
 import SecurityService from "../../Common/Services/security.service.ts";
 import { BadRequestException } from "../../Common/Utils/Errors/exception.error.ts";
 import { Types } from "mongoose";
+import FileService from "../../Common/Services/file.service.ts";
 
 class UserService {
   private userRepo = new UserRepository();
+  private fileService = new FileService();
 
   // Get Profile
   getProfile = (user: IUser) => {
@@ -156,6 +158,37 @@ class UserService {
       },
     };
   };
+
+  // Upload File to S3 Bucket
+  uploadFileService = async (file: Express.Multer.File) => {
+    if (!file) throw new BadRequestException("No file provided");
+    return this.fileService.uploadFile(file, "Profiles");
+  };
+
+  // Delete File from S3 Bucket
+  deleteFileService = async (key: string) => {
+    if (!key) throw new BadRequestException("No key provided");
+    return this.fileService.deleteFile(key);
+  };
+
+  // Delete Many Files from S3 Bucket
+  deleteManyFilesService = async (keys: string[]) => {
+    if (!keys || keys.length === 0)
+      throw new BadRequestException("No keys provided");
+    return this.fileService.deleteManyFiles(keys);
+  };
+
+  // Upload Profile Picture
+  async uploadProfilePictureService(user: IUser, file: Express.Multer.File) {
+    if (!file) throw new BadRequestException("No file provided");
+    const { url, key } = await this.fileService.uploadFile(file, "Profiles");
+    await this.userRepo.findByIdAndUpdateDocument(
+      user._id,
+      { profilePicture: key },
+      { new: true },
+    );
+    return { url, key };
+  }
 }
 
 export default new UserService();

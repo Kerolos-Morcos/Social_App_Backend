@@ -38,9 +38,13 @@ export default abstract class BaseRepository<T> {
     });
   }
 
-  //   findByIdAndUpdateDocument(_id, updates, options) {
-  //     return this.model.findByIdAndUpdate(_id, updates, options);
-  //   }
+  findByIdAndUpdateDocument(
+    _id: Types.ObjectId,
+    updates: UpdateQuery<T>,
+    options: any,
+  ) {
+    return this.model.findByIdAndUpdate(_id, updates, options);
+  }
 
   //   findAndDeleteDocument(filters) {
   //     return this.model.findOneAndDelete(filters);
