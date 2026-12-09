@@ -1,4 +1,6 @@
-import type { IUser } from "../../Common/Types/interfaces.types.ts";
+import type {
+  IUser,
+} from "../../Common/Types/interfaces.types.ts";
 import UserRepository from "../../DB/Repositories/user.repository.ts";
 import SecurityService from "../../Common/Services/security.service.ts";
 import { BadRequestException } from "../../Common/Utils/Errors/exception.error.ts";
@@ -59,6 +61,19 @@ class UserService {
       { _id: targetUser._id },
       { $addToSet: { followers: user._id } },
     );
+
+    // Send Notification to the followed user
+    if (targetUser.fcmToken) {
+      try {
+        await this.sendNotification(
+          targetUser.fcmToken,
+          "New Follower",
+          `${user.firstName} ${user.lastName} has followed you.`,
+        );
+      } catch (error) {
+        console.error("Notification failed:", error);
+      }
+    }
 
     return { message: "User followed successfully" };
   };
