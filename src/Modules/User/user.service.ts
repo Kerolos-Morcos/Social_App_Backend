@@ -1,6 +1,4 @@
-import type {
-  IUser,
-} from "../../Common/Types/interfaces.types.ts";
+import type { IUser } from "../../Common/Types/interfaces.types.ts";
 import UserRepository from "../../DB/Repositories/user.repository.ts";
 import SecurityService from "../../Common/Services/security.service.ts";
 import { BadRequestException } from "../../Common/Utils/Errors/exception.error.ts";
@@ -51,6 +49,13 @@ class UserService {
     });
 
     if (!targetUser) throw new BadRequestException("User not found");
+    if (targetUser.isPrivate)
+      throw new BadRequestException("This account is private");
+    const isAlreadyFollowing = targetUser.followers.some(
+      (id) => String(id) === String(user._id),
+    );
+    if (isAlreadyFollowing)
+      throw new BadRequestException("You are already following this user");
 
     await this.userRepo.findAndUpdateDocument(
       { _id: user._id },
@@ -71,7 +76,9 @@ class UserService {
           `${user.firstName} ${user.lastName} has followed you.`,
         );
       } catch (error) {
-        console.error("Notification failed:", error);
+        throw new BadRequestException(
+          "Failed to send notification to the followed user",
+        );
       }
     }
 
