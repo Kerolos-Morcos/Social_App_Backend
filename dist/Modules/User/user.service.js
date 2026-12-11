@@ -37,8 +37,22 @@ class UserService {
         });
         if (!targetUser)
             throw new BadRequestException("User not found");
+        if (targetUser.isPrivate)
+            throw new BadRequestException("This account is private");
+        const isAlreadyFollowing = targetUser.followers.some((id) => String(id) === String(user._id));
+        if (isAlreadyFollowing)
+            throw new BadRequestException("You are already following this user");
         await this.userRepo.findAndUpdateDocument({ _id: user._id }, { $addToSet: { following: targetUser._id } });
         await this.userRepo.findAndUpdateDocument({ _id: targetUser._id }, { $addToSet: { followers: user._id } });
+        // Send Notification to the followed user
+        if (targetUser.fcmToken) {
+            try {
+                await this.sendNotification(targetUser.fcmToken, "New Follower", `${user.firstName} ${user.lastName} has followed you.`);
+            }
+            catch (error) {
+                throw new BadRequestException("Failed to send notification to the followed user");
+            }
+        }
         return { message: "User followed successfully" };
     };
     // Unfollow User

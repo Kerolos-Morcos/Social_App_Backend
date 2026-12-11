@@ -85,4 +85,19 @@ export interface IMessagePayload {
   };
 }
 
+export interface IPost extends Document {
+  issuer: Types.ObjectId;
+  content: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface IComment extends Document {
+  postId: Types.ObjectId;
+  commenter: Types.ObjectId;
+  comment: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
 export type IVerifyTokenResponse = string | JwtPayload | Jwt;

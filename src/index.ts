@@ -6,6 +6,7 @@ import { dbConnection } from "./DB/db.connection.ts";
 import { redisConnection } from "./Common/Clients/redis.client.ts";
 import authController from "./Modules/Auth/auth.controller.ts";
 import globalErrorHandler from "./Middlewares/global-error-handler.middleware.ts";
+import postController from "./Modules/Post/post.controller.ts";
 
 const app: express.Application = express();
 const port = envConfig.app.PORT;
@@ -22,6 +23,7 @@ function InitializeControllers(app: express.Application) {
   app.use("/user", userController);
 
   // Posts Controller
+  app.use("/post", postController);
 
   // Comments Controller
 
