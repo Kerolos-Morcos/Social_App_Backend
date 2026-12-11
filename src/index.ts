@@ -7,6 +7,7 @@ import { redisConnection } from "./Common/Clients/redis.client.ts";
 import authController from "./Modules/Auth/auth.controller.ts";
 import globalErrorHandler from "./Middlewares/global-error-handler.middleware.ts";
 import postController from "./Modules/Post/post.controller.ts";
+import commentController from "./Modules/Comment/comment.controller.ts";
 
 const app: express.Application = express();
 const port = envConfig.app.PORT;
@@ -26,6 +27,7 @@ function InitializeControllers(app: express.Application) {
   app.use("/post", postController);
 
   // Comments Controller
+  app.use("/comment", commentController);
 
   // 404 Handler
   app.use((req, res) => {

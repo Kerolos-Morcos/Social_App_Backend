@@ -7,6 +7,7 @@ import { redisConnection } from "./Common/Clients/redis.client.js";
 import authController from "./Modules/Auth/auth.controller.js";
 import globalErrorHandler from "./Middlewares/global-error-handler.middleware.js";
 import postController from "./Modules/Post/post.controller.js";
+import commentController from "./Modules/Comment/comment.controller.js";
 const app = express();
 const port = envConfig.app.PORT;
 function InitializeControllers(app) {
@@ -21,6 +22,7 @@ function InitializeControllers(app) {
     // Posts Controller
     app.use("/post", postController);
     // Comments Controller
+    app.use("/comment", commentController);
     // 404 Handler
     app.use((req, res) => {
         res.status(404).json({ message: "Route not found" });

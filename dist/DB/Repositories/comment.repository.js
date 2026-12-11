@@ -1,11 +1,7 @@
-// import Conversation from "../Models/conversation.model.js";
-// import BaseRepository from "./base.repository.ts";
-export {};
-// export default class ConversationRepository extends BaseRepository {
-//     constructor() {
-//         super(Conversation);
-//     }
-//     findByMessageId(messageId) {
-//         return this.model.findOne({ messageId });
-//     }
-// }
+import Comment from "../Models/comment.model.js";
+import BaseRepository from "./base.repository.js";
+export default class CommentRepository extends BaseRepository {
+    constructor() {
+        super(Comment);
+    }
+}

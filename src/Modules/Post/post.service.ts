@@ -9,6 +9,7 @@ class PostService {
     const newPost = await this.postRepo.createDocument({ issuer, content });
     return newPost;
   };
+
   // Get All User Posts Service
   getAllUserPosts = async (userId: Types.ObjectId) => {
     const userPosts = await this.postRepo.findAllDocuments(
