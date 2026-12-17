@@ -1,9 +1,12 @@
 import { BadRequestException, NotFoundException, } from "../../Common/Utils/Errors/exception.error.js";
 import CommentRepository from "../../DB/Repositories/comment.repository.js";
 import PostRepository from "../../DB/Repositories/post.repository.js";
+import NotificationService from "../Notification/notification.service.js";
+import { notificationTypeEnum } from "../../Common/Types/enum.js";
 class CommentService {
     commentRepo = new CommentRepository();
     postRepo = new PostRepository();
+    notificationService = new NotificationService();
     // Create Comment Service
     createComment = async (postId, commenter, comment, parentId = null) => {
         const post = await this.postRepo.findDocumentById({
@@ -12,6 +15,8 @@ class CommentService {
         if (!post) {
             throw new NotFoundException("Post not found");
         }
+        let recipientId = post.issuer;
+        let notificationType = notificationTypeEnum.COMMENT;
         if (parentId) {
             const parentComment = await this.commentRepo.findDocumentById({
                 _id: parentId,
@@ -22,6 +27,8 @@ class CommentService {
             if (!parentComment.postId.equals(postId)) {
                 throw new BadRequestException("Parent comment does not belong to this post");
             }
+            recipientId = parentComment.commenter;
+            notificationType = notificationTypeEnum.REPLY;
         }
         const newComment = await this.commentRepo.createDocument({
             postId,
@@ -29,6 +36,7 @@ class CommentService {
             comment,
             parentId,
         });
+        await this.notificationService.createNotification(commenter, recipientId, notificationType, newComment._id);
         return newComment;
     };
     // Get All Post Comments Service
@@ -119,6 +127,7 @@ class CommentService {
         });
         if (deletedComment.deletedCount === 0)
             throw new NotFoundException("Comment Not Found");
+        await this.notificationService.deleteNotificationsByTargetIds(commentIds);
         return deletedComment;
     };
 }

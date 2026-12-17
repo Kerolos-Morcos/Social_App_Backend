@@ -1,3 +1,4 @@
+import { BadRequestException } from "../../Common/Utils/Errors/exception.error.js";
 export default class BaseRepository {
     model;
     constructor(model) {
@@ -37,5 +38,13 @@ export default class BaseRepository {
     }
     findByIdAndDeleteDocument(_id, options = {}) {
         return this.model.findByIdAndDelete(_id, options);
+    }
+    countDocuments(filters) {
+        return this.model.countDocuments(filters);
+    }
+    updateManyDocuments(filters, updates) {
+        if (Object.keys(filters).length === 0)
+            throw new BadRequestException("Update filters cannot be empty");
+        return this.model.updateMany(filters, updates);
     }
 }

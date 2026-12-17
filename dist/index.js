@@ -8,6 +8,7 @@ import authController from "./Modules/Auth/auth.controller.js";
 import globalErrorHandler from "./Middlewares/global-error-handler.middleware.js";
 import postController from "./Modules/Post/post.controller.js";
 import commentController from "./Modules/Comment/comment.controller.js";
+import notificationController from "./Modules/Notification/notification.controller.js";
 const app = express();
 const port = envConfig.app.PORT;
 function InitializeControllers(app) {
@@ -23,6 +24,8 @@ function InitializeControllers(app) {
     app.use("/post", postController);
     // Comments Controller
     app.use("/comment", commentController);
+    // Notifications Controller
+    app.use("/notification", notificationController);
     // 404 Handler
     app.use((req, res) => {
         res.status(404).json({ message: "Route not found" });
