@@ -6,7 +6,7 @@ import type {
   UpdateQuery,
   QueryOptions,
 } from "mongoose";
-
+import type { DeleteOptions } from "mongodb";
 export default abstract class BaseRepository<T> {
   constructor(protected model: Model<T>) {}
 
@@ -68,6 +68,14 @@ export default abstract class BaseRepository<T> {
     options: QueryOptions<T> = {},
   ) {
     return this.model.findOneAndDelete(filters, options);
+  }
+
+  deleteManyDocuments(filters: QueryFilter<T>, options: DeleteOptions = {}) {
+    if (Object.keys(filters).length === 0) {
+      throw new Error("Delete filters cannot be empty");
+    }
+
+    return this.model.deleteMany(filters, options);
   }
 
   findByIdAndDeleteDocument(

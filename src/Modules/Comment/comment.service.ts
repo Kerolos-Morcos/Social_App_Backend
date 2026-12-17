@@ -1,3 +1,4 @@
+import type { CommentWithReplies } from "../../Common/Types/interfaces.types.ts";
 import {
   BadRequestException,
   NotFoundException,
@@ -69,7 +70,22 @@ class CommentService {
       },
     });
 
-    return comments;
+    const buildReplies = (
+      parentId: Types.ObjectId | null,
+    ): CommentWithReplies[] => {
+      return comments
+        .filter((comment) =>
+          parentId === null
+            ? comment.parentId == null
+            : comment.parentId?.equals(parentId),
+        )
+        .map((comment) => ({
+          ...comment.toObject(),
+          replies: buildReplies(comment._id as Types.ObjectId),
+        }));
+    };
+
+    return buildReplies(null);
   };
 
   // Get Single Comment Service
@@ -128,10 +144,29 @@ class CommentService {
       if (!post || !post.issuer.equals(userId))
         throw new NotFoundException("Comment Not Found");
     }
-    const deletedComment = await this.commentRepo.findAndDeleteDocument({
-      _id: commentId,
+
+    const comments = await this.commentRepo.findAllDocuments({
+      postId: comment.postId,
     });
-    if (!deletedComment) throw new NotFoundException("Comment Not Found");
+    const commentIds: Types.ObjectId[] = [commentId];
+
+    const collectCommentIds = (parentId: Types.ObjectId) => {
+      const replies = comments.filter((comment) =>
+        comment.parentId?.equals(parentId),
+      );
+
+      replies.forEach((reply) => {
+        commentIds.push(reply._id as Types.ObjectId);
+        collectCommentIds(reply._id as Types.ObjectId);
+      });
+    };
+    collectCommentIds(commentId);
+    const deletedComment = await this.commentRepo.deleteManyDocuments({
+      postId: comment.postId,
+      _id: { $in: commentIds },
+    });
+    if (deletedComment.deletedCount === 0)
+      throw new NotFoundException("Comment Not Found");
 
     return deletedComment;
   };

@@ -29,6 +29,12 @@ export default class BaseRepository {
     findAndDeleteDocument(filters, options = {}) {
         return this.model.findOneAndDelete(filters, options);
     }
+    deleteManyDocuments(filters, options = {}) {
+        if (Object.keys(filters).length === 0) {
+            throw new Error("Delete filters cannot be empty");
+        }
+        return this.model.deleteMany(filters, options);
+    }
     findByIdAndDeleteDocument(_id, options = {}) {
         return this.model.findByIdAndDelete(_id, options);
     }

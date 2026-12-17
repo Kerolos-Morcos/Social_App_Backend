@@ -101,4 +101,10 @@ export interface IComment extends Document {
   parentId: Types.ObjectId | null;
 }
 
+export type CommentWithReplies = {
+  _id: Types.ObjectId;
+  parentId: Types.ObjectId | null;
+  replies: CommentWithReplies[]; // Recursive Type
+};
+
 export type IVerifyTokenResponse = string | JwtPayload | Jwt;

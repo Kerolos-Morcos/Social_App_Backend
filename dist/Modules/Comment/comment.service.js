@@ -46,7 +46,17 @@ class CommentService {
                 select: "firstName lastName profilePicture",
             },
         });
-        return comments;
+        const buildReplies = (parentId) => {
+            return comments
+                .filter((comment) => parentId === null
+                ? comment.parentId == null
+                : comment.parentId?.equals(parentId))
+                .map((comment) => ({
+                ...comment.toObject(),
+                replies: buildReplies(comment._id),
+            }));
+        };
+        return buildReplies(null);
     };
     // Get Single Comment Service
     getCommentById = async (commentId) => {
@@ -91,10 +101,23 @@ class CommentService {
             if (!post || !post.issuer.equals(userId))
                 throw new NotFoundException("Comment Not Found");
         }
-        const deletedComment = await this.commentRepo.findAndDeleteDocument({
-            _id: commentId,
+        const comments = await this.commentRepo.findAllDocuments({
+            postId: comment.postId,
         });
-        if (!deletedComment)
+        const commentIds = [commentId];
+        const collectCommentIds = (parentId) => {
+            const replies = comments.filter((comment) => comment.parentId?.equals(parentId));
+            replies.forEach((reply) => {
+                commentIds.push(reply._id);
+                collectCommentIds(reply._id);
+            });
+        };
+        collectCommentIds(commentId);
+        const deletedComment = await this.commentRepo.deleteManyDocuments({
+            postId: comment.postId,
+            _id: { $in: commentIds },
+        });
+        if (deletedComment.deletedCount === 0)
             throw new NotFoundException("Comment Not Found");
         return deletedComment;
     };
