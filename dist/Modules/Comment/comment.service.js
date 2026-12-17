@@ -1,21 +1,33 @@
-import { NotFoundException } from "../../Common/Utils/Errors/exception.error.js";
+import { BadRequestException, NotFoundException, } from "../../Common/Utils/Errors/exception.error.js";
 import CommentRepository from "../../DB/Repositories/comment.repository.js";
 import PostRepository from "../../DB/Repositories/post.repository.js";
 class CommentService {
     commentRepo = new CommentRepository();
     postRepo = new PostRepository();
     // Create Comment Service
-    createComment = async (postId, commenter, comment) => {
+    createComment = async (postId, commenter, comment, parentId = null) => {
         const post = await this.postRepo.findDocumentById({
             _id: postId,
         });
         if (!post) {
             throw new NotFoundException("Post not found");
         }
+        if (parentId) {
+            const parentComment = await this.commentRepo.findDocumentById({
+                _id: parentId,
+            });
+            if (!parentComment) {
+                throw new NotFoundException("Parent comment not found");
+            }
+            if (!parentComment.postId.equals(postId)) {
+                throw new BadRequestException("Parent comment does not belong to this post");
+            }
+        }
         const newComment = await this.commentRepo.createDocument({
             postId,
             commenter,
             comment,
+            parentId,
         });
         return newComment;
     };

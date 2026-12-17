@@ -1,4 +1,7 @@
-import { NotFoundException } from "../../Common/Utils/Errors/exception.error.ts";
+import {
+  BadRequestException,
+  NotFoundException,
+} from "../../Common/Utils/Errors/exception.error.ts";
 import CommentRepository from "../../DB/Repositories/comment.repository.ts";
 import PostRepository from "../../DB/Repositories/post.repository.ts";
 import type { Types } from "mongoose";
@@ -12,6 +15,7 @@ class CommentService {
     postId: Types.ObjectId,
     commenter: Types.ObjectId,
     comment: string,
+    parentId: Types.ObjectId | null = null,
   ) => {
     const post = await this.postRepo.findDocumentById({
       _id: postId,
@@ -21,10 +25,27 @@ class CommentService {
       throw new NotFoundException("Post not found");
     }
 
+    if (parentId) {
+      const parentComment = await this.commentRepo.findDocumentById({
+        _id: parentId,
+      });
+
+      if (!parentComment) {
+        throw new NotFoundException("Parent comment not found");
+      }
+
+      if (!parentComment.postId.equals(postId)) {
+        throw new BadRequestException(
+          "Parent comment does not belong to this post",
+        );
+      }
+    }
+
     const newComment = await this.commentRepo.createDocument({
       postId,
       commenter,
       comment,
+      parentId,
     });
 
     return newComment;

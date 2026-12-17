@@ -98,6 +98,7 @@ export interface IComment extends Document {
   comment: string;
   createdAt: Date;
   updatedAt: Date;
+  parentId: Types.ObjectId | null;
 }
 
 export type IVerifyTokenResponse = string | JwtPayload | Jwt;

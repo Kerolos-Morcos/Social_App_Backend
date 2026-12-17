@@ -12,7 +12,10 @@ class CommentController {
     constructor() {
         // Create Comment Controller
         this.commentController.post("/:postId", authenticationMiddleware.authenticate, validationMiddleware.validation(this.commentValidation.createCommentSchema), ResponseFormatter(async (req) => {
-            const newComment = await this.commentService.createComment(new Types.ObjectId(req.result.postId), req.authUser._id, req.result.comment);
+            const parentId = req.result.parentId
+                ? new Types.ObjectId(req.result.parentId)
+                : null;
+            const newComment = await this.commentService.createComment(new Types.ObjectId(req.result.postId), req.authUser._id, req.result.comment, parentId);
             return {
                 statusCode: 201,
                 message: "Comment created successfully",
@@ -37,7 +40,7 @@ class CommentController {
         }));
         // Update Comment Controller
         this.commentController.patch("/:commentId", authenticationMiddleware.authenticate, validationMiddleware.validation(this.commentValidation.updateCommentSchema), ResponseFormatter(async (req) => {
-            const updatedComment = await this.commentService.updateComment(new Types.ObjectId(req.result.commentId), req.authUser._id, req.body.comment);
+            const updatedComment = await this.commentService.updateComment(new Types.ObjectId(req.result.commentId), req.authUser._id, req.result.comment);
             return {
                 message: "Comment updated successfully",
                 data: updatedComment,

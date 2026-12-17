@@ -11,6 +11,12 @@ class CommentValidation {
       .trim()
       .min(1, { message: "Comment must be at least 1 character long" })
       .max(500, { message: "Comment must be at most 500 characters long" }),
+    parentId: z
+      .string()
+      .regex(/^[a-fA-F0-9]{24}$/, {
+        message: "Invalid Parent Comment ID",
+      })
+      .optional(),
   });
 
   // Get Post Comments Validation

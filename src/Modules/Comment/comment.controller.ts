@@ -27,12 +27,18 @@ class CommentController {
             IValidationRequest<{
               postId: string;
               comment: string;
+              parentId?: string;
             }>,
         ) => {
+          const parentId = req.result!.parentId
+            ? new Types.ObjectId(req.result!.parentId)
+            : null;
+
           const newComment = await this.commentService.createComment(
             new Types.ObjectId(req.result!.postId),
             req.authUser!._id,
             req.result!.comment,
+            parentId,
           );
           return {
             statusCode: 201,
@@ -98,7 +104,7 @@ class CommentController {
           const updatedComment = await this.commentService.updateComment(
             new Types.ObjectId(req.result!.commentId),
             req.authUser!._id,
-            req.body.comment,
+            req.result!.comment,
           );
           return {
             message: "Comment updated successfully",

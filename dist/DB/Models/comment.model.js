@@ -18,6 +18,13 @@ const commentSchema = new mongoose.Schema({
         maxLength: [500, "Comment must be at most 500 characters long"],
         trim: true,
     },
+    parentId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Comment",
+        required: false,
+        default: null,
+        index: true,
+    },
 }, {
     timestamps: true,
 });
