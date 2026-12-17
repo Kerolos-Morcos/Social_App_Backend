@@ -8,6 +8,7 @@ import authController from "./Modules/Auth/auth.controller.ts";
 import globalErrorHandler from "./Middlewares/global-error-handler.middleware.ts";
 import postController from "./Modules/Post/post.controller.ts";
 import commentController from "./Modules/Comment/comment.controller.ts";
+import notificationController from "./Modules/Notification/notification.controller.ts";
 
 const app: express.Application = express();
 const port = envConfig.app.PORT;
@@ -28,6 +29,9 @@ function InitializeControllers(app: express.Application) {
 
   // Comments Controller
   app.use("/comment", commentController);
+
+  // Notifications Controller
+  app.use("/notification", notificationController);
 
   // 404 Handler
   app.use((req, res) => {

@@ -19,6 +19,11 @@ enum providersEnum {
   GOOGLE = "google",
 }
 
+enum notificationTypeEnum {
+  COMMENT = "comment",
+  REPLY = "reply",
+}
+
 const allowedExtensions = {
   image: ["png", "jpeg"],
   video: ["mp4"],
@@ -34,4 +39,5 @@ export {
   providersEnum,
   allowedExtensions,
   OTPExpirationTime,
+  notificationTypeEnum,
 };

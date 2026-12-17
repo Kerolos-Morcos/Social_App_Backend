@@ -8,6 +8,7 @@ import type {
 } from "jsonwebtoken";
 import type {
   genderEnum,
+  notificationTypeEnum,
   providersEnum,
   roleEnum,
   tokenTypeEnum,
@@ -106,5 +107,14 @@ export type CommentWithReplies = {
   parentId: Types.ObjectId | null;
   replies: CommentWithReplies[]; // Recursive Type
 };
+
+export interface INotification extends Document {
+  recipientId: Types.ObjectId;
+  senderId: Types.ObjectId;
+  type: notificationTypeEnum;
+  targetId: Types.ObjectId;
+  isSeen: boolean;
+  createdAt: Date;
+}
 
 export type IVerifyTokenResponse = string | JwtPayload | Jwt;

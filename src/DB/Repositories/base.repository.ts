@@ -7,6 +7,7 @@ import type {
   QueryOptions,
 } from "mongoose";
 import type { DeleteOptions } from "mongodb";
+import { BadRequestException } from "../../Common/Utils/Errors/exception.error.ts";
 export default abstract class BaseRepository<T> {
   constructor(protected model: Model<T>) {}
 
@@ -83,5 +84,15 @@ export default abstract class BaseRepository<T> {
     options: QueryOptions<T> = {},
   ) {
     return this.model.findByIdAndDelete(_id, options);
+  }
+
+  countDocuments(filters: QueryFilter<T>) {
+    return this.model.countDocuments(filters);
+  }
+
+  updateManyDocuments(filters: QueryFilter<T>, updates: UpdateQuery<T>) {
+    if (Object.keys(filters).length === 0)
+      throw new BadRequestException("Update filters cannot be empty");
+    return this.model.updateMany(filters, updates);
   }
 }

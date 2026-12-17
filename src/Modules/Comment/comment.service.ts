@@ -6,10 +6,13 @@ import {
 import CommentRepository from "../../DB/Repositories/comment.repository.ts";
 import PostRepository from "../../DB/Repositories/post.repository.ts";
 import type { Types } from "mongoose";
+import NotificationService from "../Notification/notification.service.ts";
+import { notificationTypeEnum } from "../../Common/Types/enum.ts";
 
 class CommentService {
   private commentRepo = new CommentRepository();
   private postRepo = new PostRepository();
+  private notificationService = new NotificationService();
 
   // Create Comment Service
   createComment = async (
@@ -26,6 +29,9 @@ class CommentService {
       throw new NotFoundException("Post not found");
     }
 
+    let recipientId = post.issuer;
+    let notificationType = notificationTypeEnum.COMMENT;
+
     if (parentId) {
       const parentComment = await this.commentRepo.findDocumentById({
         _id: parentId,
@@ -40,6 +46,9 @@ class CommentService {
           "Parent comment does not belong to this post",
         );
       }
+
+      recipientId = parentComment.commenter;
+      notificationType = notificationTypeEnum.REPLY;
     }
 
     const newComment = await this.commentRepo.createDocument({
@@ -48,6 +57,13 @@ class CommentService {
       comment,
       parentId,
     });
+
+    await this.notificationService.createNotification(
+      commenter,
+      recipientId,
+      notificationType,
+      newComment._id as Types.ObjectId,
+    );
 
     return newComment;
   };
@@ -167,6 +183,8 @@ class CommentService {
     });
     if (deletedComment.deletedCount === 0)
       throw new NotFoundException("Comment Not Found");
+
+    await this.notificationService.deleteNotificationsByTargetIds(commentIds);
 
     return deletedComment;
   };
