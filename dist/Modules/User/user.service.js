@@ -157,8 +157,8 @@ class UserService {
     async uploadProfilePictureService(user, file) {
         if (!file)
             throw new BadRequestException("No file provided");
-        const { url, key } = await this.fileService.uploadFile(file, "Profiles");
-        await this.userRepo.findByIdAndUpdateDocument(user._id, { profilePicture: key }, { new: true });
+        const { url, key } = await this.fileService.uploadFile(file, `Profiles/${user._id}`);
+        await this.userRepo.findByIdAndUpdateDocument(user._id, { profilePicture: key }, { returnDocument: "after" });
         return { url, key };
     }
     // Save FCM Token

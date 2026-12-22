@@ -90,7 +90,7 @@ class UserController {
         this.userController.patch("/upload-profile", authenticationMiddleware.authenticate, multerUpload().single("file"), ResponseFormatter(async (req) => {
             if (!req.file)
                 throw new BadRequestException("No file provided");
-            const result = await userService.uploadFileService(req.file);
+            const result = await userService.uploadProfilePictureService(req.authUser, req.file);
             return {
                 message: "Profile picture uploaded successfully",
                 data: result,

@@ -194,7 +194,8 @@ class UserController {
       multerUpload().single("file"),
       ResponseFormatter(async (req: IAuthRequest) => {
         if (!req.file) throw new BadRequestException("No file provided");
-        const result = await userService.uploadFileService(
+        const result = await userService.uploadProfilePictureService(
+          req.authUser as IUser,
           req.file as Express.Multer.File,
         );
         return {

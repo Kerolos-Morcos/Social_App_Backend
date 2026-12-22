@@ -211,11 +211,14 @@ class UserService {
   // Upload Profile Picture
   async uploadProfilePictureService(user: IUser, file: Express.Multer.File) {
     if (!file) throw new BadRequestException("No file provided");
-    const { url, key } = await this.fileService.uploadFile(file, "Profiles");
+    const { url, key } = await this.fileService.uploadFile(
+      file,
+      `Profiles/${user._id}`,
+    );
     await this.userRepo.findByIdAndUpdateDocument(
       user._id,
       { profilePicture: key },
-      { new: true },
+      { returnDocument: "after" },
     );
     return { url, key };
   }
