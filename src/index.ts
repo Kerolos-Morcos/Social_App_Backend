@@ -9,11 +9,16 @@ import globalErrorHandler from "./Middlewares/global-error-handler.middleware.ts
 import postController from "./Modules/Post/post.controller.ts";
 import commentController from "./Modules/Comment/comment.controller.ts";
 import notificationController from "./Modules/Notification/notification.controller.ts";
+import { createHandler } from "graphql-http/lib/use/express";
+import { mainSchema } from "./GraphQL/main.schema.ts";
 
 const app: express.Application = express();
 const port = envConfig.app.PORT;
 
 function InitializeControllers(app: express.Application) {
+  // GraphQL Controller
+  app.use("/graphql", createHandler({ schema: mainSchema }))
+
   // Global Route Handler
   app.get("/", (req, res) => {
     res.json({ message: "Hello! Welcome to the Social App Backend." });

@@ -13,7 +13,7 @@ import type {
   roleEnum,
   tokenTypeEnum,
 } from "./enum.ts";
-import type { Document, Types } from "mongoose";
+import type { Document, QueryOptions, Types } from "mongoose";
 import type { Request } from "express";
 
 export interface IGenerateTokenPayload {
@@ -116,5 +116,10 @@ export interface INotification extends Document {
   isSeen: boolean;
   createdAt: Date;
 }
+
+export type PaginationOptions<T> = QueryOptions<T> & {
+  page?: number;
+  limit?: number;
+};
 
 export type IVerifyTokenResponse = string | JwtPayload | Jwt;

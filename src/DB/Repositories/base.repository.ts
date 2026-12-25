@@ -8,6 +8,7 @@ import type {
 } from "mongoose";
 import type { DeleteOptions } from "mongodb";
 import { BadRequestException } from "../../Common/Utils/Errors/exception.error.ts";
+import type { PaginationOptions } from "../../Common/Types/interfaces.types.ts";
 export default abstract class BaseRepository<T> {
   constructor(protected model: Model<T>) {}
 
@@ -19,9 +20,21 @@ export default abstract class BaseRepository<T> {
   findAllDocuments(
     filters: QueryFilter<T> = {},
     projection: ProjectionType<T> | null = null,
-    options: QueryOptions<T> = {},
+    options: QueryOptions<T> & { page?: number } = {},
   ) {
-    return this.model.find(filters, projection, options);
+    // Using Pagination
+    const { page = 1, limit = 10, ...restOptions } = options;
+    const currentPage = Math.max(1, Math.floor(Number(page) || 1));
+    const pageLimit = Math.min(
+      100,
+      Math.max(1, Math.floor(Number(limit) || 10)),
+    );
+    const skip = (currentPage - 1) * pageLimit;
+    return this.model.find(filters, projection, {
+      ...restOptions,
+      skip,
+      limit: pageLimit,
+    });
   }
 
   findDocumentById({

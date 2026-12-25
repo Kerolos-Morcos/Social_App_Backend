@@ -9,7 +9,16 @@ export default class BaseRepository {
         return this.model.create(data);
     }
     findAllDocuments(filters = {}, projection = null, options = {}) {
-        return this.model.find(filters, projection, options);
+        // Using Pagination
+        const { page = 1, limit = 10, ...restOptions } = options;
+        const currentPage = Math.max(1, Math.floor(Number(page) || 1));
+        const pageLimit = Math.min(100, Math.max(1, Math.floor(Number(limit) || 10)));
+        const skip = (currentPage - 1) * pageLimit;
+        return this.model.find(filters, projection, {
+            ...restOptions,
+            skip,
+            limit: pageLimit,
+        });
     }
     findDocumentById({ _id, projection = null, options = {}, }) {
         return this.model.findById(_id, projection, options);
