@@ -17,4 +17,16 @@ export class ChatEvents {
             this.chatService.getChatHistory(this.socket, data);
         });
     }
+    // Send Group Message Event
+    sendGroupMessageEvent() {
+        this.socket.on("send-group-message", (data) => {
+            this.chatService.sendGroupMessage(this.socket, data);
+        });
+    }
+    // Get Group Chat History Event
+    getGroupChatHistoryEvent() {
+        this.socket.on("get-group-chat", (data) => {
+            this.chatService.getGroupHistory(this.socket, data);
+        });
+    }
 }

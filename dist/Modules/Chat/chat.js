@@ -4,5 +4,7 @@ export const chatInitiation = (socket) => {
     // Events List
     chatEvents.sendPrivateMessageEvent();
     chatEvents.getChatHistoryEvent();
+    chatEvents.sendGroupMessageEvent();
+    chatEvents.getGroupChatHistoryEvent();
     //   chatEvents.sayHelloEvent();
 };

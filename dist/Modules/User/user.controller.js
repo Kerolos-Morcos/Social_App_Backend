@@ -121,6 +121,10 @@ class UserController {
                 data: await userService.getChatFriends(req.authUser),
             };
         }));
+        // Group Chat Friends
+        this.userController.post("/create-chat-group", authenticationMiddleware.authenticate, ResponseFormatter(async (req) => {
+            return await userService.createChatGroup(req.authUser, req.body);
+        }));
     }
 }
 export default new UserController().userController;

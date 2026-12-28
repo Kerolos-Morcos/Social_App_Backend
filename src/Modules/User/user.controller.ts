@@ -244,6 +244,15 @@ class UserController {
         };
       }),
     );
+
+    // Group Chat Friends
+    this.userController.post(
+      "/create-chat-group",
+      authenticationMiddleware.authenticate,
+      ResponseFormatter(async (req: IAuthRequest) => {
+        return await userService.createChatGroup(req.authUser!, req.body);
+      }),
+    );
   }
 }
 

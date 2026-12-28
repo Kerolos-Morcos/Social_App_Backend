@@ -4,10 +4,13 @@ import { BadRequestException } from "../../Common/Utils/Errors/exception.error.j
 import { Types } from "mongoose";
 import FileService from "../../Common/Services/file.service.js";
 import NotificationService from "../../Common/Services/notification.service.js";
+import ConversationRepository from "../../DB/Repositories/conversation.repository.js";
+import { conversationEnum } from "../../Common/Types/enum.js";
 class UserService {
     userRepo = new UserRepository();
     fileService = new FileService();
     notificationService = new NotificationService();
+    conversationRepo = new ConversationRepository();
     // Get Profile
     getProfile = (user) => {
         return user;
@@ -199,9 +202,46 @@ class UserService {
                 lastName: friend.lastName,
             },
         }));
+        const groups = await this.conversationRepo.findAllDocuments({
+            type: conversationEnum.GROUP,
+            members: user._id,
+        });
         return {
             requests,
-            groups: [],
+            groups,
+        };
+    };
+    // Create Chat Group
+    createChatGroup = async (user, body) => {
+        const { name, memberIds } = body;
+        const allIds = [String(user._id), ...memberIds];
+        if (!name || memberIds.length < 1) {
+            throw new BadRequestException("Invalid group data");
+        }
+        const members = await this.userRepo.findAllDocuments({
+            _id: { $in: allIds },
+        });
+        if (members.length !== allIds.length) {
+            throw new BadRequestException("Members not found");
+        }
+        for (const member of members) {
+            for (const id of allIds) {
+                if (String(member._id) === id)
+                    continue;
+                const isFriend = member.following.some((followId) => String(followId) === id);
+                if (!isFriend) {
+                    throw new BadRequestException("All members must be friends");
+                }
+            }
+        }
+        const group = await this.conversationRepo.createDocument({
+            type: conversationEnum.GROUP,
+            name,
+            members: allIds.map((id) => new Types.ObjectId(id)),
+        });
+        return {
+            message: "Group created successfully",
+            data: group,
         };
     };
 }
