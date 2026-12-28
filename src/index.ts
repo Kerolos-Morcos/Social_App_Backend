@@ -11,13 +11,14 @@ import commentController from "./Modules/Comment/comment.controller.ts";
 import notificationController from "./Modules/Notification/notification.controller.ts";
 import { createHandler } from "graphql-http/lib/use/express";
 import { mainSchema } from "./GraphQL/main.schema.ts";
+import { ioInitializer } from "./Gateways/socketIo.gateway.ts";
 
 const app: express.Application = express();
 const port = envConfig.app.PORT;
 
 function InitializeControllers(app: express.Application) {
   // GraphQL Controller
-  app.use("/graphql", createHandler({ schema: mainSchema }))
+  app.use("/graphql", createHandler({ schema: mainSchema }));
 
   // Global Route Handler
   app.get("/", (req, res) => {
@@ -59,6 +60,9 @@ InitializeControllers(app);
 dbConnection();
 redisConnection();
 
-app.listen(port, () => {
+const server = app.listen(port, () => {
   console.log(`Server is running on port ${port}`);
 });
+
+// Socket.io
+ioInitializer(server);

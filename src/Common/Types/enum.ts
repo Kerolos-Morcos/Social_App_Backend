@@ -24,6 +24,11 @@ enum notificationTypeEnum {
   REPLY = "reply",
 }
 
+enum conversationEnum {
+  DIRECT = "direct",
+  GROUP = "group",
+}
+
 const allowedExtensions = {
   image: ["png", "jpeg"],
   video: ["mp4"],
@@ -40,4 +45,5 @@ export {
   allowedExtensions,
   OTPExpirationTime,
   notificationTypeEnum,
+  conversationEnum,
 };

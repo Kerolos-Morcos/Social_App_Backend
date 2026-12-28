@@ -7,6 +7,7 @@ import type {
   VerifyOptions,
 } from "jsonwebtoken";
 import type {
+  conversationEnum,
   genderEnum,
   notificationTypeEnum,
   providersEnum,
@@ -121,5 +122,18 @@ export type PaginationOptions<T> = QueryOptions<T> & {
   page?: number;
   limit?: number;
 };
+
+export interface IConversation extends Document {
+  type: conversationEnum;
+  name?: string;
+  members: Types.ObjectId[];
+}
+
+export interface IMessage {
+  text: string;
+  conversationId: Types.ObjectId;
+  senderId: Types.ObjectId;
+  attachments?: string[];
+}
 
 export type IVerifyTokenResponse = string | JwtPayload | Jwt;

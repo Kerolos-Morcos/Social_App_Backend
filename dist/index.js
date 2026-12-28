@@ -11,6 +11,7 @@ import commentController from "./Modules/Comment/comment.controller.js";
 import notificationController from "./Modules/Notification/notification.controller.js";
 import { createHandler } from "graphql-http/lib/use/express";
 import { mainSchema } from "./GraphQL/main.schema.js";
+import { ioInitializer } from "./Gateways/socketIo.gateway.js";
 const app = express();
 const port = envConfig.app.PORT;
 function InitializeControllers(app) {
@@ -45,6 +46,8 @@ InitializeGlobalMiddlewares(app);
 InitializeControllers(app);
 dbConnection();
 redisConnection();
-app.listen(port, () => {
+const server = app.listen(port, () => {
     console.log(`Server is running on port ${port}`);
 });
+// Socket.io
+ioInitializer(server);

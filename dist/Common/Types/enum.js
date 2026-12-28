@@ -24,10 +24,15 @@ var notificationTypeEnum;
     notificationTypeEnum["COMMENT"] = "comment";
     notificationTypeEnum["REPLY"] = "reply";
 })(notificationTypeEnum || (notificationTypeEnum = {}));
+var conversationEnum;
+(function (conversationEnum) {
+    conversationEnum["DIRECT"] = "direct";
+    conversationEnum["GROUP"] = "group";
+})(conversationEnum || (conversationEnum = {}));
 const allowedExtensions = {
     image: ["png", "jpeg"],
     video: ["mp4"],
     application: ["xlsx", "pdf"],
 };
 const OTPExpirationTime = 300;
-export { genderEnum, roleEnum, tokenTypeEnum, providersEnum, allowedExtensions, OTPExpirationTime, notificationTypeEnum, };
+export { genderEnum, roleEnum, tokenTypeEnum, providersEnum, allowedExtensions, OTPExpirationTime, notificationTypeEnum, conversationEnum, };

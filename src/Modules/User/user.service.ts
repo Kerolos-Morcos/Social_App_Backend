@@ -242,6 +242,36 @@ class UserService {
       data: { title, body },
     });
   }
+
+  // Get Chat Friends
+  getChatFriends = async (user: IUser) => {
+    const users = await this.userRepo.findAllDocuments({
+      _id: {
+        $in: user.following,
+        $ne: user._id,
+      },
+      followers: user._id,
+    });
+
+    const requests = users.map((friend) => ({
+      _id: friend._id.toString(),
+      requestFromId: {
+        _id: user._id,
+        firstName: user.firstName,
+        lastName: user.lastName,
+      },
+      requestToId: {
+        _id: friend._id,
+        firstName: friend.firstName,
+        lastName: friend.lastName,
+      },
+    }));
+
+    return {
+      requests,
+      groups: [],
+    };
+  };
 }
 
 export default new UserService();

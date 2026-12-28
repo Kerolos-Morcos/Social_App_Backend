@@ -232,6 +232,18 @@ class UserController {
         };
       }),
     );
+
+    // Friend Requests
+    this.userController.get(
+      "/list-friend-requests",
+      authenticationMiddleware.authenticate,
+      ResponseFormatter(async (req: IAuthRequest) => {
+        return {
+          message: "Chat friends retrieved successfully",
+          data: await userService.getChatFriends(req.authUser!),
+        };
+      }),
+    );
   }
 }
 

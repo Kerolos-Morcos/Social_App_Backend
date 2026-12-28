@@ -114,6 +114,13 @@ class UserController {
                 message: "Notification sent successfully",
             };
         }));
+        // Friend Requests
+        this.userController.get("/list-friend-requests", authenticationMiddleware.authenticate, ResponseFormatter(async (req) => {
+            return {
+                message: "Chat friends retrieved successfully",
+                data: await userService.getChatFriends(req.authUser),
+            };
+        }));
     }
 }
 export default new UserController().userController;
